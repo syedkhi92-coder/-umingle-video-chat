@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Simple Video Chat</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .login-container {
+            max-width: 400px;
+            margin: 100px auto;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+            text-align: center;
+        }
+        
+        .login-container h2 {
+            color: #daa520;
+            margin-bottom: 20px;
+        }
+        
+        .login-form input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #8b0000;
+            background: rgba(20, 20, 30, 0.9);
+            color: white;
+            box-sizing: border-box;
+        }
+        
+        .login-form button {
+            width: 100%;
+            padding: 12px;
+            background: #8b0000;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        
+        .login-form button:hover {
+            background: #daa520;
+            color: #000;
+        }
+        
+        .error-message {
+            color: #ff6b6b;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        .admin-dashboard {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container" id="loginContainer">
+        <h2>Admin Login</h2>
+        <form class="login-form" id="loginForm">
+            <input type="password" id="password" placeholder="Enter admin password" required>
+            <button type="submit">Login</button>
+            <div class="error-message" id="errorMessage">Incorrect password. Please try again.</div>
+        </form>
+    </div>
+    
+    <!-- Admin Dashboard -->
+    <div class="admin-dashboard" id="adminDashboard">
+        <header>
+            <div class="container">
+                <h1>Admin Dashboard</h1>
+                <nav>
+                    <a href="index.html" style="color: #daa520;">← Back to Home</a>
+                </nav>
+            </div>
+        </header>
+        
+        <main>
+            <div class="container">
+                <div class="dashboard-controls">
+                    <div class="filter-section">
+                        <label for="durationFilter">Chat Duration:</label>
+                        <select id="durationFilter">
+                            <option value="all">All Durations</option>
+                            <option value="short">Less than 5 minutes</option>
+                            <option value="medium">5-15 minutes</option>
+                            <option value="long">More than 15 minutes</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-section">
+                        <label for="statusFilter">Status:</label>
+                        <select id="statusFilter">
+                            <option value="all">All Statuses</option>
+                            <option value="active">Active</option>
+                            <option value="ended">Ended</option>
+                        </select>
+                    </div>
+                    
+                    <button id="refreshBtn" class="refresh-btn">Refresh Data</button>
+                </div>
+                
+                <div class="chat-rooms-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Room ID</th>
+                                <th>Participants</th>
+                                <th>Duration</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>ROOM001</td>
+                                <td>UserA, UserB</td>
+                                <td>12:34</td>
+                                <td>Active</td>
+                                <td><button class="view-btn">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>ROOM002</td>
+                                <td>UserC, UserD</td>
+                                <td>05:22</td>
+                                <td>Active</td>
+                                <td><button class="view-btn">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>ROOM003</td>
+                                <td>UserE, UserF</td>
+                                <td>22:15</td>
+                                <td>Ended</td>
+                                <td><button class="view-btn">View</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loginForm = document.getElementById('loginForm');
+            const loginContainer = document.getElementById('loginContainer');
+            const adminDashboard = document.getElementById('adminDashboard');
+            const errorMessage = document.getElementById('errorMessage');
+            
+            // Simple password protection (in a real app, this would be server-side)
+            const ADMIN_PASSWORD = 'admin123';
+            
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const password = document.getElementById('password').value;
+                
+                if (password === ADMIN_PASSWORD) {
+                    loginContainer.style.display = 'none';
+                    adminDashboard.style.display = 'block';
+                } else {
+                    errorMessage.style.display = 'block';
+                    setTimeout(() => {
+                        errorMessage.style.display = 'none';
+                    }, 3000);
+                }
+            });
+            
+            // Add functionality for dashboard controls
+            document.getElementById('refreshBtn').addEventListener('click', () => {
+                // Refresh functionality would go here
+                console.log('Refreshing chat rooms data...');
+            });
+            
+            // Add functionality for view buttons
+            document.querySelectorAll('.view-btn').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const roomId = e.target.closest('tr').cells[0].textContent;
+                    alert(`Viewing chat room: ${roomId}`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

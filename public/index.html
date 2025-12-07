@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Video Chat</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <h1>Simple Video Chat</h1>
+            <p>Connect with someone instantly - no signup required!</p>
+            <p>Private chat room for you and one other person.</p>
+            <button id="startChatBtn" class="start-btn">Start Video Chat</button>
+        </div>
+        
+        <!-- Main FAQ Section -->
+        <div class="faq-section" id="main-faq">
+            <h2>Frequently Asked Questions</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>How does Umingle help keep chats safer?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>We combine automated systems with human moderation to detect and reduce rule-breaking behavior according to our Community Rules. Reporting tools are always available. While we work hard to foster a positive space, please use your own judgment in online interactions. For more on our approach, please see our Privacy Policy.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Why choose Umingle to chat with strangers online?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>We're built for better conversations. Our focus on interest matching, a strong moderation approach, and a clean user experience on any device are all designed to help you make quality connections. You can read more about our mission in our welcome post.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Can I use Umingle on my phone?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes. Umingle runs in any modern browser on phones, tablets, and desktops-no app is required. Just open your browser and start chatting.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="chat-area" id="chatArea" style="display: none;">
+            <div class="ads-container left-ad">
+                <div>Ad Space</div>
+            </div>
+            <div class="main-layout">
+                <div class="video-column">
+                    <div class="video-container partner-video">
+                        <video id="partnerVideo" autoplay playsinline></video>
+                        <div class="video-placeholder" id="partnerPlaceholder">
+                            <div>Participant</div>
+                        </div>
+                    </div>
+                    <div class="video-container user-video">
+                        <video id="userVideo" autoplay playsinline muted></video>
+                        <div class="video-placeholder" id="userPlaceholder">
+                            <div>You</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-column">
+                    <div class="chat-box">
+                        <div class="chat-messages" id="chatMessages">
+                            <!-- Messages will appear here -->
+                        </div>
+                        <div class="chat-input">
+                            <div class="input-wrapper">
+                                <input type="text" id="messageInput" placeholder="Type your message...">
+                                <span id="sendIcon" class="send-icon">➤</span>
+                            </div>
+                            <button id="actionBtn" class="btn">Next Chat</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="ads-container right-ad">
+                <div>Ad Space</div>
+            </div>
+        </div>
+        
+    </div>
+    
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
